@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Révision TES — Ch. 1 à 3</title><link rel="icon" href="data:,"><style>
+:root{--bg:#eef1f7;--c:#fff;--t:#16213d;--m:#55607c;--a:#e8913a;--b:#25458a;--ok:#12805a;--ko:#c93a3a;--bd:#d5dae6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1322;--c:#18203a;--t:#e9edf8;--m:#9ba6c4;--b:#3d68d6;--ok:#3ecf95;--ko:#ff7b7b;--bd:#2b3556}}
+:root[data-theme=dark]{--bg:#0e1322;--c:#18203a;--t:#e9edf8;--m:#9ba6c4;--b:#3d68d6;--ok:#3ecf95;--ko:#ff7b7b;--bd:#2b3556}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 12px;z-index:5}
+main{max-width:760px;margin:auto;padding:4px 12px 40px}
+button,select,input{font:inherit;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--bd);background:var(--c);color:var(--t);padding:0 14px}
+button{cursor:pointer;white-space:nowrap}nav button.on,.pri{background:var(--b);color:#fff;border-color:var(--b)}
+section{display:none}section.on{display:block}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}h3{margin:0 0 6px}
+.f{font-size:1.2rem;font-weight:700;background:var(--bg);border-left:4px solid var(--a);padding:8px 10px;border-radius:8px;margin:6px 0}
+.hid .f{filter:blur(9px);user-select:none}.tip{color:var(--m)}.warn{border-left:4px solid var(--ko)}
+.sch{width:100%;max-height:180px;display:block;margin:8px 0;color:var(--t)}.ok{color:var(--ok)}.ko{color:var(--ko)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.opt{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal;padding:8px 14px}
+label{display:block;margin:6px 0}input[type=range]{width:100%;padding:0}
+.sw{width:92px;height:60px;border-radius:10px;display:grid;place-items:center;font-size:.8rem;color:#fff;text-shadow:0 0 3px #000}
+</style></head><body><nav id="nav"></nav><main><section id="fiche" class="on"></section><section id="labo"></section><section id="cartes"></section><section id="quiz"></section><section id="vf"></section><section id="calc"></section></main>
+<script>
+const $=s=>document.querySelector(s),I=(s,h)=>{$(s).innerHTML=h},ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),f=(x,n=2)=>x.toFixed(n).replace('.',',');
+const sv=b=>`<svg viewBox="0 0 200 90" class="sch" role="img" font-size="9" fill="currentColor">${b}</svg>`;
+const T=(x,y,s,a='middle',c='currentColor')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}">${s}</text>`;
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const Bx=(x,y,w,h,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="currentColor"/>`+T(x+w/2,y+h/2+3,s);
+const ci=(x,y,c,m)=>`<circle cx="${x}" cy="${y}" r="24" fill="${c}" style="mix-blend-mode:${m}"/>`;
+let bay='',lum='',cab='';
+for(let i=0;i<4;i++)for(let j=0;j<4;j++)bay+=R(120+j*14,12+i*14,13,13,i%2?(j%2?'#2b6bff':'#2fb344'):(j%2?'#2fb344':'#e03a3a'));
+[['R 0,299',.299,'#e03a3a'],['V 0,587',.587,'#2fb344'],['B 0,114',.114,'#2b6bff']].forEach((a,i)=>lum+=T(8,25+i*24,a[0],'start')+R(62,15+i*24,a[1]*130,14,a[2]));
+[['RVB : 3 liaisons',130],['Y Cb Cr : 3 liaisons',130],['Y/C (S-Video) : 2',87],['CVBS : 1 seul câble',43]].forEach((a,i)=>cab+=R(8,8+i*21,a[1],13,i>2?'var(--a)':'var(--b)')+T(a[1]+14,19+i*21,a[0],'start'));
+const SC={
+oeil:sv(T(8,12,'≈ 120 M de bâtonnets : lumière, pas de couleur','start')+R(8,16,184,14,'var(--b)')+T(8,48,'≈ 6 M de cônes : couleur (R, V, B)','start')+R(8,52,9,14,'var(--a)')+T(8,82,'nuit < 0,01 · crépuscule · jour > 3 cd/m²','start')),
+pers:sv(R(8,15,45,30,'var(--a)')+T(30,34,'image','middle','#000')+`<rect x="62" y="15" width="45" height="30" fill="none" stroke="currentColor" stroke-dasharray="4"/>`+T(84,34,'noir')+R(116,15,45,30,'var(--b)')+T(138,34,'image','middle','#fff')+`<path d="M8 56h99" stroke="currentColor"/>`+T(8,72,'l’œil garde l’image 50 à 100 ms','start')),
+synth:sv(R(0,0,98,90,'#000')+ci(38,34,'#f00','screen')+ci(60,34,'#0f0','screen')+ci(49,54,'#00f','screen')+T(49,86,'RVB → blanc','middle','#fff')+R(102,0,98,90,'#fff')+ci(140,34,'#0ff','multiply')+ci(162,34,'#f0f','multiply')+ci(151,54,'#ff0','multiply')+T(151,86,'CMJ → noir','middle','#000')),
+lum:sv(T(8,10,'Part de chaque couleur dans Y','start')+lum),
+ratio:sv(T(100,12,'R = Largeur / Hauteur')+R(8,20,40,30,'var(--b)')+R(58,20,53,30,'var(--a)')+R(121,20,70,30,'var(--b)')+T(28,64,'4/3 = 1,33')+T(85,64,'16/9 = 1,77')+T(156,64,'21/9 = 2,33')+T(100,82,'R&lt;1 vertical · R&gt;1 horizontal')),
+conv:sv(R(10,12,80,45,'#111')+R(20,12,60,45,'var(--a)')+T(50,70,'pillarbox')+T(50,81,'4/3 → 16/9')+R(120,12,60,45,'#111')+R(120,17.6,60,33.7,'var(--a)')+T(150,70,'letterbox')+T(150,81,'16/9 → 4/3')),
+cad:sv(T(8,12,'24 ips : film de 100 min','start')+R(8,16,160,12,'var(--b)')+T(8,44,'25 ips : 96 min (vitesse +4,17 %)','start')+R(8,48,153.6,12,'var(--a)')+T(8,78,'24 → 30 ips : 3:2 pulldown (4 images → 5)','start')),
+cam:sv(T(8,10,'tri-capteurs : 3 capteurs pleins','start')+R(8,20,28,28,'#e03a3a')+R(42,20,28,28,'#2fb344')+R(76,20,28,28,'#2b6bff')+T(120,10,'Bayer : 1 capteur filtré','start')+bay+T(120,84,'RGGB : 50 % de vert','start')),
+mat:sv(Bx(4,28,36,30,'R V B')+Bx(66,28,52,30,'matrice')+Bx(150,6,40,20,'Y')+Bx(150,32,40,20,'Cb')+Bx(150,58,40,20,'Cr')+`<path d="M40 43h26M118 43h32" stroke="currentColor"/>`+T(100,87,'Cb = 0,5643 (B−Y) · Cr = 0,7133 (R−Y)')),
+comp:sv(cab)};
+const N=[
+['oeil','Œil, cônes et bâtonnets','Cônes ≈ 6 M (couleur, jour) · Bâtonnets ≈ 120 M (lumière, nuit)','Champ visuel : binoculaire ≈ 120° + 30 à 40° de monoculaire de chaque côté = 180 à 200°. La fovéa (≈ 1,5 mm) est la zone la plus précise. Scotopique < 0,01 cd/m² (bâtonnets) · mésopique (les deux) · photopique > 3 cd/m² (cônes).','Piège : la nuit, tous les chats sont gris, car sans cônes il n’y a pas de couleur.'],
+['pers','Persistance rétinienne','Image gardée ≈ 50 à 100 ms (1/20 à 1/10 s)','Positive : mêmes couleurs, ≈ 50 ms. Négative : couleurs complémentaires (fixe du rouge, puis vois du cyan). Elle explique le thaumatrope, le phénakistiscope et le cinéma.','Astuce : à 24 images/s, l’œil ne voit plus les coupures.'],
+['synth','Synthèse additive / soustractive','Additive : R+V+B = blanc · Soustractive : C+M+J = noir','Additive = lumières (écrans). Soustractive = pigments (imprimerie CMJN, le N sert aux contrastes). Complémentaires : rouge↔cyan, vert↔magenta, bleu↔jaune.','Piège : cyan = V+B, magenta = R+B, jaune = R+V.'],
+['lum','Luminance Y','Y = 0,299 R + 0,587 V + 0,114 B','L’œil est surtout sensible au vert (max à 555 nm), puis au rouge, puis au bleu. Donc (R+V+B)/3 donne un gris irréaliste.','Astuce : 0,3 / 0,59 / 0,11 est la version simplifiée. La somme fait 1.'],
+['ratio','Définition, résolution, ratio','R = Largeur / Hauteur','Définition = nombre de pixels (1920 × 1080). Résolution = densité d’impression en DPI. 4/3 = 1,33 · 16/9 = 1,77 · 21/9 = 2,33 · 9/16 = 0,56 · 1/1 = 1.','Piège : ne confonds pas définition et résolution.'],
+['conv','Changer de ratio, pan and scan','Plus large : pillarbox / étirer / crop · Moins large : letterbox / compresser / crop','Pillarbox = bandes à gauche et à droite. Letterbox = bandes en haut et en bas. Pan and scan = crop avec un panoramique virtuel pour suivre l’action : on perd la composition du réalisateur.','Exemple du cours : Arte garde le letterbox, M6 recadre en 1,77.'],
+['cad','Cadence','24 → 25 ips : +4,17 % · 24 → 30 ips : 3:2 pulldown','24 ips cinéma, 25 PAL, 30 NTSC, 50/60 sport, 100+ ralenti. 24 → 25 : film plus court (100 min → 96 min), son plus aigu (corrigé par pitch shifting). Pulldown : 4 images film → 5 images vidéo, d’où le judder. Ralenti = ips diffusées ÷ ips tournées.','Piège : le pulldown ne s’applique pas à du 25 ips.'],
+['cam','Tri-capteurs vs Bayer','Bayer : RGGB = 50 % vert · 25 % rouge · 25 % bleu','Tri-capteurs : prisme dichroïque + 3 capteurs pleins (fidèle, mais cher et lourd). Bayer : 1 capteur filtré, chaque photosite ne voit qu’une couleur, d’où la débayerisation. RAW = données brutes, image plate. Log / LUT pour revenir en Rec. 709.','Astuce : beaucoup de vert, car l’œil y est le plus sensible.'],
+['mat','Matriçage RVB → Y, Cb, Cr','E’CB = 0,5643 (E’B − E’Y) · E’CR = 0,7133 (E’R − E’Y)','Les anciens postes noir et blanc n’utilisent que Y. On passe de 3 liaisons à Y + 2 différences de couleur. Les coefficients (BT.601) gardent la chrominance entre −0,5 et +0,5 V. YUV, Y R-Y B-Y, YPbPr, YCbCr = même famille.','Astuce : le dématriçage est l’opération inverse (retrouver RVB).'],
+['comp','Composante → composite','YCbCr (3) → Y/C S-Video (2) → CVBS (1 câble)','Cb et Cr sont modulés (QAM) sur une sous-porteuse : 4,43 MHz en PAL, 3,58 MHz en NTSC. Le burst, au début de chaque ligne, donne la référence de phase et d’amplitude pour décoder la couleur. Plus on mélange, plus on perd (moiré, cross-color).','Piège : le composite met Y + chrominance + synchro sur un seul fil.']];
+const corr=`<div class="card warn"><h3>⚠ Corrigé par rapport à ton cours</h3><p>• Champ visuel : l’ordre était mélangé. Du plus large au plus étroit : couleurs → symboles → lecture.<br>• « voir chapitre 3 / 4 » (Ch. 1) renvoie aux sections 3 et 4 du même chapitre.<br>• « dénominateur commun (6) » : c’est un diviseur commun (24 = 4×6 et 30 = 5×6).<br>• CVBS = Composite Video, Blanking and Sync (pas « Band Side »).<br>• Dématriçage = YCbCr → RVB. Pour Bayer, dis débayerisation (le cours mélange les deux mots).<br>• 24 → 25 ips : la hausse est ≈ 0,7 demi-ton, pas tout à fait un demi-ton.</p><h3>À vérifier avec ton cours</h3><p class="tip">SECAM (norme française) · NTSC = 29,97 ips · entrelacé vs progressif · le « ’ » de E’Y = signal avec gamma · YUV analogique : U = 0,492 (B−Y) et V = 0,877 (R−Y), différents de Cb/Cr.</p></div>`;
+I('#fiche',`<div class="row"><button id="hf">Cacher les formules</button></div>`+N.map(n=>`<article class="card"><h3>${n[1]}</h3><div class="f">${n[2]}</div>${SC[n[0]]}<p>${n[3]}</p><p class="tip">💡 ${n[4]}</p></article>`).join('')+corr);
+$('#hf').onclick=()=>{const h=$('#fiche').classList.toggle('hid');$('#hf').textContent=h?'Montrer les formules':'Cacher les formules'};
+/* LABO */
+const sl=(id,l,mn,mx,v,s=1,fn)=>`<label>${l} : <b id="${id}x">${v}</b><input type="range" id="${id}" min="${mn}" max="${mx}" step="${s}" value="${v}" oninput="${fn}()"></label>`;
+I('#labo',`<div class="card"><h3>1. Luminance et matriçage</h3>${sl('r','Rouge %',0,100,80,1,'L1')}${sl('v','Vert %',0,100,40,1,'L1')}${sl('b','Bleu %',0,100,20,1,'L1')}<div id="o1"></div><p class="tip">Compare la moyenne et Y : le vert pèse plus que le bleu.</p></div>
+<div class="card"><h3>2. Changer de ratio</h3>${sl('c','Ratio de l’image',1.33,2.39,1.78,.01,'L2')}<label>Ratio de l’écran <select id="s" onchange="L2()"><option value="1.333">4/3</option><option value="1.778" selected>16/9</option><option value="2.333">21/9</option></select></label><div id="o2"></div></div>
+<div class="card"><h3>3. Cadence et ralenti</h3>${sl('t','Images tournées (ips)',24,240,100,1,'L3')}<label>Images diffusées <select id="d" onchange="L3()"><option>24</option><option selected>25</option><option>30</option><option>50</option><option>60</option></select></label><div id="o3"></div></div>
+<div class="card"><h3>4. Vision selon la lumière</h3>${sl('l','Luminance (10^x cd/m²)',-3,3,0,.1,'L4')}<div id="o4"></div></div>`);
+document.addEventListener('input',e=>{const x=$('#'+e.target.id+'x');if(x)x.textContent=e.target.value});
+const g=x=>Math.round(x*2.55);
+function L1(){const r=+$('#r').value,v=+$('#v').value,b=+$('#b').value,y=.299*r+.587*v+.114*b,m=(r+v+b)/3,s=(n,c)=>`<div class="sw" style="background:${c}">${n}</div>`;
+I('#o1',`<div class="row">${s('couleur',`rgb(${g(r)},${g(v)},${g(b)})`)}${s('moyenne',`rgb(${g(m)},${g(m)},${g(m)})`)}${s('Y',`rgb(${g(y)},${g(y)},${g(y)})`)}</div><p>Y = <b>${f(y,1)} %</b> · moyenne = ${f(m,1)} %<br>Cb = ${f(.5643*(b-y)/100,3)} · Cr = ${f(.7133*(r-y)/100,3)}</p>`)}
+function L2(){const c=+$('#c').value,s=+$('#s').value,h=80,W=h*s;let w=W,ih=W/c,x,y,lost,type;
+if(c>s){type='letterbox (bandes en haut et en bas)';lost=(1-s/c)*100;lost=f(lost,0)+' % de la largeur perdus si on fait un crop'}else{ih=h;w=h*c;type=c<s-.005?'pillarbox (bandes à gauche et à droite)':'aucune bande : même ratio';lost=f((1-c/s)*100,0)+' % de la hauteur perdus si on fait un crop'}
+x=(220-W)/2;I('#o2',`<svg viewBox="0 0 220 90" class="sch">${R(x,5,W,h,'#111')}${R(x+(W-w)/2,5+(h-ih)/2,w,ih,'var(--a)')}</svg><p><b>${type}</b><br>${lost}</p>`)}
+function L3(){const t=+$('#t').value,d=+$('#d').value,p=d/t*100;I('#o3',`<p>Vitesse à l’écran = ${d} ÷ ${t} = <b>${f(p,0)} %</b> : ${p<99.5?'ralenti':p>100.5?'accéléré':'vitesse normale'}.</p><svg viewBox="0 0 200 24" class="sch">${R(0,4,200,14,'var(--bd)')}${R(0,4,Math.min(200,p*1.0),14,'var(--a)')}</svg>${t==24&&d==25?'<p class="tip">Cas du cours : film de 100 min → 96 min.</p>':''}`)}
+function L4(){const L=Math.pow(10,+$('#l').value),r=L<.01?['scotopique','bâtonnets seuls','aucune couleur']:L<=3?['mésopique','cônes + bâtonnets','couleurs et acuité affaiblies']:['photopique','cônes seuls','acuité et couleurs maximales'];I('#o4',`<p>${f(L,3)} cd/m² → <b>${r[0]}</b><br>Actifs : ${r[1]} · ${r[2]}</p>`)}
+L1();L2();L3();L4();
+/* CARTES */
+const C=[['Cônes : combien, et pour quoi ?','≈ 6 M, la couleur, la vision de jour','oeil'],['Durée de la persistance rétinienne ?','50 à 100 ms','pers'],['Primaires additives / soustractives ?','RVB / CMJ','synth'],['Formule de Y ?','0,299 R + 0,587 V + 0,114 B','lum'],['Définition vs résolution ?','Pixels (1920 × 1080) vs DPI (impression)','ratio'],['4/3 sur écran 16/9 sans couper ?','Pillarbox : bandes à gauche et à droite','conv'],['24 → 25 ips : effets ?','+4,17 % de vitesse, 100 min → 96 min, son plus aigu','cad'],['Le 3:2 pulldown ?','24 → 30 ips : 4 images film → 5 images vidéo (judder)','cad'],['Motif de Bayer ?','RGGB : 50 % vert, 25 % rouge, 25 % bleu','cam'],['À quoi sert le burst ?','Référence de phase et d’amplitude de la couleur','comp']];
+let cq,cn,fl;
+function cInit(){cq=C.map((_,i)=>i);cn=0;fl=0;cShow()}
+function cShow(){if(!cq.length){I('#cartes','<div class="card"><h3>Bravo 🎉</h3><p>Toutes les cartes sont sues.</p><button class="pri" onclick="cInit()">Recommencer</button></div>');return}
+const c=C[cq[cn%cq.length]];I('#cartes',`<p>${cq.length} carte(s) à apprendre</p><div class="card" onclick="fl=!fl;cShow()" style="min-height:150px;cursor:pointer"><h3>${fl?'Réponse':'Question'}</h3><div class="f">${fl?c[1]:c[0]}</div>${fl?SC[c[2]]:'<p class="tip">Touche la carte pour la retourner.</p>'}</div>${fl?'<div class="row"><button class="pri" onclick="cA(1)">Je sais</button><button onclick="cA(0)">À revoir</button></div>':''}`)}
+function cA(ok){const i=cn%cq.length;if(ok){cq.splice(i,1);cn=i}else cn=i+1;fl=0;cShow()}
+cInit();
+/* QUIZ */
+const Q=[['Quelle cellule de la rétine voit la couleur ?',['Les bâtonnets','Les cônes','Le point aveugle'],1,'Les cônes (≈ 6 M) servent au jour et à la couleur. Les bâtonnets (≈ 120 M) servent à la nuit.','oeil'],
+['L’œil est le plus sensible à…',['Rouge','Vert','Bleu'],1,'Maximum vers 555 nm, dans le vert. D’où le 0,587 de vert dans Y.','lum'],
+['Y vaut…',['(R+V+B)/3','0,299R + 0,587V + 0,114B','0,114R + 0,587V + 0,299B'],1,'Les coefficients suivent la sensibilité de l’œil : vert > rouge > bleu.','lum'],
+['La persistance rétinienne dure environ…',['5 ms','50 à 100 ms','2 s'],1,'1/20 à 1/10 s : assez pour fusionner des images fixes en mouvement.','pers'],
+['Primaires de la synthèse additive ?',['Cyan, magenta, jaune','Rouge, vert, bleu','Rouge, jaune, bleu'],1,'Les écrans additionnent des lumières RVB. CMJ = pigments (soustractive).','synth'],
+['16/9 vaut environ…',['1,33','1,77','2,33'],1,'16 ÷ 9 = 1,77. 4/3 = 1,33 et 21/9 = 2,33.','ratio'],
+['Image 4/3 sur TV 16/9, sans déformer ni couper ?',['Letterbox','Pillarbox','Anamorphose'],1,'On ajoute des bandes noires à gauche et à droite : c’est le pillarbox.','conv'],
+['Film de 100 min passé de 24 à 25 ips : durée ?',['96 min','100 min','104 min'],0,'On accélère de 4,17 % : 100 × 24 ÷ 25 = 96 min.','cad'],
+['Le 3:2 pulldown convertit…',['24 → 25 ips','24 → 30 ips','25 → 30 ips'],1,'24 et 30 ont 6 comme diviseur commun : 4 images film → 5 images vidéo.','cad'],
+['Part de vert dans la matrice de Bayer ?',['25 %','33 %','50 %'],2,'Motif RGGB : 2 photosites verts sur 4.','cam'],
+['Le burst sert à…',['Synchroniser l’image','Donner la référence de phase de la couleur','Corriger le son'],1,'Impulsion en début de ligne : le téléviseur décode la couleur grâce à lui.','comp'],
+['Pourquoi les coefficients 0,5643 et 0,7133 ?',['Compresser le son','Garder Cb et Cr entre −0,5 et +0,5 V','Ajouter du noir'],1,'Ils évitent la saturation de la chrominance (norme BT.601).','mat']];
+let qs,qi,qc,qe;
+function qStart(l){qs=l;qi=0;qc=0;qe=[];qShow()}
+function qShow(){if(qi>=qs.length){I('#quiz',`<div class="card"><h3>Score : ${qc} / ${qs.length}</h3>${qe.length?`<button class="pri" onclick="qStart(qe.slice())">Refaire mes erreurs (${qe.length})</button> `:'<p class="ok">Sans faute 🎉</p>'}<button onclick="qStart(Q.slice())">Tout refaire</button></div>`);return}
+const q=qs[qi];I('#quiz',`<p>Question ${qi+1} / ${qs.length}</p><div class="card"><h3>${q[0]}</h3>${q[1].map((o,i)=>`<button class="opt" onclick="qA(${i})">${o}</button>`).join('')}<div id="qe"></div></div>`)}
+function qA(i){const q=qs[qi],ok=i==q[2];if(ok)qc++;else qe.push(q);document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j==q[2])b.style.borderColor='var(--ok)';else if(j==i)b.style.borderColor='var(--ko)'});
+I('#qe',`<p class="${ok?'ok':'ko'}"><b>${ok?'Bravo !':'Raté.'}</b> ${q[3]}</p>${SC[q[4]]}<button class="pri" onclick="qi++;qShow()">Suivant</button>`)}
+qStart(Q.slice());
+/* VRAI / FAUX */
+const VF=[['Les bâtonnets perçoivent les couleurs.',0,'Non : ils sont insensibles à la couleur. Ce sont les cônes.','oeil'],['En synthèse additive, jaune = rouge + vert.',1,'Oui. Cyan = V+B, magenta = R+B.','synth'],['Définition et résolution, c’est la même chose.',0,'Non : définition = pixels, résolution = densité en DPI.','ratio'],['Le pan and scan garde toute la composition du plan.',0,'Non : on coupe les côtés, donc on perd la composition.','conv'],['Passer de 24 à 25 ips raccourcit le film.',1,'Oui, de 4,17 % (100 min → 96 min).','cad'],['On peut appliquer le 3:2 pulldown à du 25 ips.',0,'Non : il sert à passer de 24 à 30 ips (diviseur commun 6).','cad'],['Une caméra tri-capteurs a besoin de débayerisation.',0,'Non : chaque capteur reçoit déjà sa couleur entière. C’est le capteur Bayer qui en a besoin.','cam'],['Le signal composite passe sur un seul câble.',1,'Oui : Y + chrominance modulée + synchro, au prix de défauts (moiré, cross-color).','comp']];
+I('#vf',VF.map((x,i)=>`<div class="card" id="vf${i}"><p><b>${x[0]}</b></p><div class="row"><button onclick="vA(${i},1)">Vrai</button><button onclick="vA(${i},0)">Faux</button></div><div></div></div>`).join(''));
+function vA(i,a){const x=VF[i],ok=a==x[1],d=$('#vf'+i);d.querySelectorAll('button').forEach(b=>b.disabled=true);d.lastElementChild.innerHTML=`<p class="${ok?'ok':'ko'}"><b>${ok?'Juste !':'Raté !'}</b> C’est ${x[1]?'vrai':'faux'}. ${x[2]}</p>${SC[x[3]]}`}
+/* CALCULS */
+const G=[()=>{const r=ri(0,100),v=ri(0,100),b=ri(0,100),y=.299*r+.587*v+.114*b;return[`R = ${r} %, V = ${v} %, B = ${b} %. Calcule Y (en %).`,y,'%',`Y = 0,299×${r} + 0,587×${v} + 0,114×${b} = ${f(y)} %`,'lum']},
+()=>{const p=[[1920,1080],[1280,720],[1440,1080],[3840,2160],[720,576],[1080,1920]][ri(0,5)],r=p[0]/p[1];return[`Image de ${p[0]} × ${p[1]} pixels. Calcule le ratio R.`,r,'',`R = Largeur ÷ Hauteur = ${p[0]} ÷ ${p[1]} = ${f(r)}`,'ratio']},
+()=>{const D=ri(80,180),a=D*24/25;return[`Film de ${D} min à 24 ips, diffusé à 25 ips. Durée (en min) ?`,a,'min',`${D} × 24 ÷ 25 = ${f(a)} min`,'cad']},
+()=>{const t=[50,100,120,200,250][ri(0,4)],a=2500/t;return[`Tourné à ${t} ips, diffusé à 25 ips. Vitesse à l’écran (en % de la vitesse réelle) ?`,a,'%',`25 ÷ ${t} × 100 = ${f(a)} %`,'cad']},
+()=>{const r=ri(0,100)/100,v=ri(0,100)/100,b=ri(0,100)/100,y=.299*r+.587*v+.114*b,a=.5643*(b-y);return[`R = ${f(r)}, V = ${f(v)}, B = ${f(b)} (de 0 à 1). Calcule E’CB = 0,5643 × (B − Y).`,a,'',`Y = ${f(y,3)} puis Cb = 0,5643 × (${f(b)} − ${f(y,3)}) = ${f(a,3)}`,'mat']},
+()=>{const p=[['16/9','4/3',4/3*9/16],['2,39','16/9',16/9/2.39],['2,39','4/3',4/3/2.39],['2,35','16/9',16/9/2.35]][ri(0,3)],a=p[2]*100;return[`Image en ${p[0]} sur un écran ${p[1]} (letterbox). Quel % de la hauteur l’image occupe-t-elle ?`,a,'%',`${p[1]} ÷ ${p[0]} = ${f(a)} % (le reste = bandes noires)`,'conv']}];
+let cur;
+function gNew(){cur=G[ri(0,G.length-1)]();I('#calc',`<div class="card"><h3>${cur[0]}</h3><div class="row"><input id="ca" inputmode="decimal" placeholder="Ta réponse ${cur[2]}"><button class="pri" onclick="gChk()">Vérifier</button></div><div id="cr"></div></div><button onclick="gNew()">Autre exercice</button><p class="tip">Marge d’erreur acceptée : 2 %.</p>`)}
+function gChk(){const u=parseFloat($('#ca').value.replace(',','.')),a=cur[1];if(isNaN(u))return;const ok=Math.abs(u-a)<=Math.max(Math.abs(a)*.02,.005);I('#cr',`<p class="${ok?'ok':'ko'}"><b>${ok?'Correct !':'Pas tout à fait.'}</b> Réponse : ${f(a,3)} ${cur[2]}</p><p>${cur[3]}</p>${SC[cur[4]]}`)}
+gNew();
+/* NAV */
+const TB=[['fiche','Fiche'],['labo','Labo'],['cartes','Cartes'],['quiz','Quiz'],['vf','Vrai/Faux'],['calc','Calculs']];
+I('#nav',TB.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')+'<button id="th" aria-label="Mode clair ou sombre">◐</button>');
+function show(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t));document.querySelectorAll('nav [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
+document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));show('fiche');
+$('#th').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+</script></body></html>
