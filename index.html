@@ -191,6 +191,73 @@ input[type=range]{width:100%}label{font-size:14px;color:var(--m)}
 <div class="duo"><figure><img src="img/c3-077.jpg" alt="Burst à l'oscilloscope"><figcaption>Le burst à l'oscillo.</figcaption></figure><figure><img src="img/c3-085.jpg" alt="Composite dégradé"><figcaption>Composite dégradé : <b>cross-color / moirage</b> (Y et C mal séparés).</figcaption></figure></div>
 </section>
 
+<!-- FORMULES -->
+<section id="fo" data-t="🧮 Formules">
+<h2>Toutes les formules</h2>
+<p style="color:var(--m)">À recopier une fois à la main : ça fixe la mémoire bien mieux que de les relire.</p>
+<h3>Ch. 1 · Œil et couleur</h3>
+<div class="f">Y = 0,299 R + 0,587 V + 0,114 B</div>
+<div class="k">Somme des coefficients = <b>1</b> (0,299 + 0,587 + 0,114). Donc blanc (1,1,1) → Y = 1 et noir → Y = 0.</div>
+<div class="f">Moyenne naïve (fausse) : Y = (R + V + B) / 3</div>
+<div class="f">Persistance ≈ 1/20 à 1/10 s = 50 à 100 ms</div>
+<div class="f">Additive : R + V = J · V + B = C · R + B = M · R + V + B = Blanc</div>
+<div class="f">Soustractive : C + M = B · M + J = R · C + J = V · C + M + J = Noir</div>
+<div class="k">Seuils : scotopique &lt; 0,01 cd/m² · mésopique 0,01 à 3 · photopique &gt; 3 cd/m². Pics : 507 nm (nuit) · 555 nm (jour). Focale œil ≈ 1,7 cm, point net ≥ 25 cm.</div>
+<h3>Ch. 2 · Image et cadence</h3>
+<div class="f">Ratio R = L / H &nbsp;⇒&nbsp; H = L / R &nbsp;·&nbsp; L = H × R</div>
+<div class="f">Nb de pixels = L × H &nbsp;(1920 × 1080 = 2 073 600 ≈ 2,1 Mpx)</div>
+<div class="f">Taille imprimée (pouces) = pixels / DPI &nbsp;·&nbsp; 1 pouce = 2,54 cm</div>
+<div class="f">Letterbox : bande = (H<sub>écran</sub> − L<sub>écran</sub> / R<sub>contenu</sub>) / 2</div>
+<div class="f">Pillarbox : bande = (L<sub>écran</sub> − H<sub>écran</sub> × R<sub>contenu</sub>) / 2</div>
+<div class="f">Durée d'une image = 1 / cadence &nbsp;(24 ips → 41,7 ms · 25 ips → 40 ms)</div>
+<div class="f">24 → 25 ips : vitesse × 25/24 = × 1,0417 (+4,17 %)<br>Nouvelle durée = durée × 24/25 &nbsp;(100 min → 96 min)</div>
+<div class="f">Ralenti : vitesse = cadence diffusion / cadence tournage<br>Durée à l'écran = durée réelle × tournage / diffusion</div>
+<div class="f">3:2 pulldown : 4 images film → 10 trames → 5 images vidéo<br>24 i/s × 2,5 = 60 trames/s = 30 i/s</div>
+<div class="k">Ratios à connaître : 1:1 = 1 · 4/3 = 1,33 · 16/9 = 1,77 · 1.85 · 21/9 = 2,33 · 2.39 (Scope) · 9/16 = 0,56 · 4:5 = 0,8 · IMAX 1.43</div>
+<h3>Ch. 3 · Signal</h3>
+<div class="f">Snell-Descartes : n₁ · sin i₁ = n₂ · sin i₂</div>
+<div class="f">Bayer : 50 % V · 25 % R · 25 % B &nbsp;(capteur de N photosites → N/2 verts)</div>
+<div class="f">E'Y = 0,299 E'R + 0,587 E'G + 0,114 E'B</div>
+<div class="f">E'CB = 0,5643 (E'B − E'Y) &nbsp;·&nbsp; E'CR = 0,7133 (E'R − E'Y)</div>
+<div class="k">D'où viennent ces coefficients ? B − Y va de −0,886 à +0,886, et 0,5 / 0,886 = <b>0,5643</b>. R − Y va de −0,701 à +0,701, et 0,5 / 0,701 = <b>0,7133</b>. Résultat : Cb et Cr restent entre <b>−0,5 et +0,5 V</b>.</div>
+<div class="f">Dématriçage :<br>R = Y + Cr / 0,7133 · B = Y + Cb / 0,5643<br>V = (Y − 0,299 R − 0,114 B) / 0,587</div>
+<div class="f">Sous-porteuse : PAL 4,43 MHz · NTSC 3,58 MHz · Son de mire : 1000 Hz</div>
+<div class="f">Câbles : RVB 3 → YCbCr 3 → Y/C 2 → CVBS 1</div>
+</section>
+
+<!-- VRAI FAUX -->
+<section id="vf" data-t="⚖️ Vrai / Faux">
+<h2>Vrai ou faux ?</h2>
+<div class="prog"><i id="vp"></i></div><div class="card" id="vfb"></div>
+</section>
+
+<!-- CALCUL -->
+<section id="ca" data-t="✏️ Calcul">
+<h2>Exercices de calcul</h2>
+<p style="color:var(--m)">Exercices générés au hasard, à l'infini. Calculatrice autorisée. Virgule ou point acceptés.</p>
+<div class="card"><div class="score" id="cs">0 / 0</div><div id="cq" style="font-size:18px;margin:10px 0"></div>
+<input id="ci" inputmode="decimal" style="width:100%;font:18px 'JetBrains Mono';padding:10px;border-radius:10px;border:1px solid var(--l);background:#000;color:var(--t)">
+<div class="tf" style="margin-top:10px"><button class="btn" onclick="cv()">Vérifier</button><button class="btn g" onclick="cn()">Suivant</button></div><div id="cx" style="margin-top:10px"></div></div>
+</section>
+
+<!-- CODECS -->
+<section id="cd" data-t="🗜️ 4:2:2 & Codecs">
+<h2>4:2:2 et codecs</h2>
+<div class="k warn">Ces notions ne sont pas dans les 3 PDF : elles viennent de la consigne du prof. Compare avec tes notes.</div>
+<h3>Réduire la chroma : 4:4:4 · 4:2:2 · 4:2:0</h3>
+<p>L'œil a ≈ 120 M de bâtonnets (lumière) et seulement ≈ 6 M de cônes (couleur) : il voit mal les détails de couleur. Donc on garde <b>Y complet</b> et on échantillonne moins <b>Cb et Cr</b>.</p>
+<div class="f">4:a:b → bloc de 4 pixels de large · a = échantillons de chroma ligne 1 · b = ligne 2</div>
+<table><tr><th></th><th>4:4:4</th><th>4:2:2</th><th>4:2:0</th></tr><tr><td>Chroma</td><td>Pleine</td><td>÷2 horizontal</td><td>÷2 horizontal et vertical</td></tr><tr><td>Échantillons / 8 px</td><td>24</td><td>16</td><td>12</td></tr><tr><td>Poids</td><td>100 %</td><td>67 %</td><td>50 %</td></tr><tr><td>Usage</td><td>VFX, fond vert, étalonnage</td><td>Tournage pro, broadcast</td><td>Web, diffusion, Blu-ray</td></tr></table>
+<div class="k hook">🧠 Le 2<sup>e</sup> chiffre ÷ 4 = la part de couleur gardée en largeur. Le <b>0</b> final = on saute une ligne sur deux.</div>
+<h3>Intra ou inter ?</h3>
+<div class="vs"><div><b style="color:var(--y)">Intra (all-I)</b><br>Chaque image compressée seule. Montage et étalonnage fluides, mais fichiers lourds. Ex. ProRes, DNxHR.</div><div><b style="color:var(--c)">Inter (long GOP)</b><br>On ne stocke que les différences entre images. Léger, fait pour la diffusion, mais décodage lourd. Ex. H.264, H.265.</div></div>
+<div class="k"><b>I</b> = image complète · <b>P</b> = différences avec le passé · <b>B</b> = avec le passé et le futur · <b>GOP</b> = groupe entre deux I. GOP = 1 → intra.</div>
+<div class="f">Débit brut = L × H × échantillons/pixel × bits × ips<br>(4:4:4 = 3 · 4:2:2 = 2 · 4:2:0 = 1,5 échantillons/pixel)</div>
+<h3>Méthode pour choisir un codec à l'éval</h3>
+<ol><li>Où en est-on dans la chaîne ? tournage, montage, étalonnage, diffusion, archive</li><li>Quelle contrainte domine ? qualité, poids, fluidité</li><li>Intra pour <b>travailler</b>, inter pour <b>diffuser</b></li><li>4:2:2 / 10 bits pour travailler · 4:2:0 pour diffuser · 4:4:4 pour l'incrustation</li><li>Justifie en une phrase avec le vocabulaire du cours</li></ol>
+<div class="card"><b>Mode veille de contrôle</b><br>Une version complète avec l'œil cliquable, le test du point aveugle, un simulateur 4:2:0 sur une image, un simulateur de GOP, un choix de codec et des questions d'éval à cocher.<br><br><a class="btn" href="veille.html" style="text-decoration:none;display:inline-block">Ouvrir la version veille</a></div>
+</section>
+
 <!-- FLASH -->
 <section id="fl" data-t="🃏 Flashcards">
 <h2>Flashcards</h2><p style="color:var(--m)">Touche la carte pour la retourner. Dis la réponse à voix haute avant.</p>
@@ -298,5 +365,54 @@ $('#qb').innerHTML=`<div style="color:var(--m);font-size:13px">Ch. ${q[0]} · ${
 document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if($('#qx').innerHTML)return;const ok=b.dataset.i==q[3];if(ok)qok++;
 document.querySelectorAll('.opt').forEach(x=>{if(x.dataset.i==q[3])x.classList.add('ok')});if(!ok)b.classList.add('ko');
 $('#qx').innerHTML=`<p>${ok?'✅':'❌'} ${q[4]}</p><button class="btn" onclick="qi++;qr()">Suivant →</button>`})}
+// quiz : questions ajoutées (version veille + codecs)
+Q.push(
+[1,"Combien de bâtonnets environ ?",["6 millions","120 millions","1,5 million","1 milliard"],1,"≈ 120 M (95 %) contre ≈ 6 M de cônes (5 %)."],
+[1,"Rôle du cristallin ?",["Régler la lumière","Changer de focale pour la mise au point","Convertir la lumière","Protéger l'œil"],1,"L'accommodation, grâce aux muscles ciliaires."],
+[1,"La pupille correspond dans une caméra au…",["Capteur","Diaphragme","Objectif","Trépied"],1,"Elle règle la quantité de lumière."],
+[1,"Champ visuel vertical ?",["60–80°","130–150°","180–200°","360°"],1,"Contre 180–200° à l'horizontale."],
+[1,"Longueur d'onde de référence du vert pour Y ?",["410–420 nm","510–520 nm","610–630 nm","700 nm"],1,"R 610–630 · V 510–520 · B 470–480 nm."],
+[2,"Une pellicule se mesure en…",["Pixels","Millimètres de largeur","DPI","ips"],1,"16, 35 ou 70 mm."],
+[2,"Format IMAX 70 mm de The Odyssey :",["1.43:1, image intégrale","2.39:1","1.33:1","9/16"],0,"Le plus proche de l'image entière."],
+[2,"Arte vs M6 illustre…",["Deux cadences","Deux choix de conversion de ratio","Deux codecs","Deux mires"],1,"Arte garde les bandes, M6 recadre en 1,77."],
+[3,"E'CR est aussi appelé…",["Db","Dr","C","Y"],1,"Différentielle Rouge."],
+[3,"4:2:2 signifie…",["Chroma pleine","Chroma ÷2 en horizontal, Y complet","Chroma ÷2 horizontal et vertical","Y divisé par 2"],1,"Poids ≈ 67 % du 4:4:4."],
+[3,"Le moins de couleur :",["4:4:4","4:2:2","4:2:0","Tous pareils"],2,"4:2:0 ≈ 50 %."],
+[3,"Codec pour étalonner :",["Intra, 4:2:2+, 10 bits","Inter 4:2:0 8 bits","Peu importe","MP3"],0,"On garde le maximum d'information."],
+[3,"Codec pour le web :",["Intra 4:4:4","Inter 4:2:0, faible débit","RAW","Log"],1,"Léger et suffisant pour regarder."],
+[3,"Une image B est prédite à partir…",["De rien","Du passé et du futur","Du passé seul","Du son"],1,"I complète, P passé, B passé + futur."],
+[3,"Fond vert / incrustation :",["4:2:0","4:4:4 (ou 4:2:2 mini)","Composite","8 bits web"],1,"Chroma complète = détourage propre."]);
+// vrai / faux
+const V=[["Les bâtonnets voient les couleurs.",0,"Ce sont les cônes."],["Le point aveugle se remarque en vision normale.",0,"Le cerveau comble le trou."],["L'image sur la rétine est inversée.",1,"Le cerveau la remet à l'endroit."],["La fovéa est la zone la plus nette.",1,"≈ 1,5 mm, pleine de cônes."],["En vision photopique, les bâtonnets font tout le travail.",0,"Photopique = cônes seuls."],["L'effet Purkinje décale la sensibilité vers le rouge.",0,"Vers le bleu-vert (507 nm)."],["La persistance négative montre les couleurs complémentaires.",1,"Rouge → cyan, etc."],["C + M + J donne du blanc.",0,"Du noir (soustractive)."],["R + V + B en lumière donne du blanc.",1,"Synthèse additive."],["Dans Y, le bleu pèse le plus.",0,"Le vert : 0,587."],["Les coefficients de Y font 1 au total.",1,"0,299 + 0,587 + 0,114 = 1."],["La résolution se mesure en pixels.",0,"En DPI. Les pixels = définition."],["Un ratio inférieur à 1 donne une image verticale.",1,"Ex. 9/16 = 0,56."],["La pillarbox ajoute des bandes en haut et en bas.",0,"Sur les côtés. Haut/bas = letterbox."],["Le pan and scan respecte la composition d'origine.",0,"Il la détruit."],["Passer de 24 à 25 ips rallonge le film.",0,"Il est raccourci : 100 → 96 min."],["Le 3:2 pulldown garde la durée du film.",1,"Mais crée du judder."],["Le 3:2 pulldown marche pour du 25 ips.",0,"Seulement 24 → 30."],["Tourné à 100 ips, diffusé à 25 : ralenti à 25 %.",1,"25 ÷ 100."],["Un tri-capteurs doit être débayerisé.",0,"Seul le capteur Bayer le nécessite."],["La grille de Bayer contient 50 % de vert.",1,"RGGB."],["Le Log est modifiable par l'utilisateur.",0,"Il est fourni par le constructeur."],["Le matriçage est réversible.",1,"Le dématriçage retrouve RVB."],["YUV, YPbPr et YCbCr sont le même principe.",1,"Analogique / composantes / numérique."],["Le S-Video utilise un seul câble.",0,"Deux : Y et C."],["La sous-porteuse PAL est à 4,43 MHz.",1,"NTSC = 3,58 MHz."],["Le burst sert à décoder la couleur.",1,"Référence de phase et d'amplitude."],["Le composite est la meilleure qualité.",0,"La pire : tout est mélangé."],["4:2:0 garde plus de couleur que 4:2:2.",0,"C'est l'inverse."],["Un codec intra compresse chaque image seule.",1,"Montage fluide, fichiers lourds."],["Un codec inter est idéal pour l'étalonnage.",0,"Plutôt pour la diffusion."]];
+let vq=[],vi=0,vok=0;
+function vs(){vq=[...V].sort(()=>Math.random()-.5);vi=0;vok=0;vr()}
+function vr(){$('#vp').style.width=vi/vq.length*100+'%';if(vi>=vq.length){$('#vfb').innerHTML=`<div class="score">${vok}/${vq.length}</div><button class="btn" onclick="vs()">Rejouer</button>`;return}
+const v=vq[vi];$('#vfb').innerHTML=`<div style="color:var(--m);font-size:13px">${vi+1}/${vq.length}</div><p style="font-size:20px;font-weight:600">${v[0]}</p><div class="tf"><button class="opt" style="text-align:center" onclick="va(1,this)">✔ Vrai</button><button class="opt" style="text-align:center" onclick="va(0,this)">✘ Faux</button></div><div id="vx"></div>`}
+function va(a,b){if($('#vx').innerHTML)return;const v=vq[vi],ok=a==v[1];if(ok)vok++;b.classList.add(ok?'ok':'ko');$('#vx').innerHTML=`<p>${ok?'✅':'❌'} <b>${v[1]?'Vrai':'Faux'}</b> : ${v[2]}</p><button class="btn" onclick="vi++;vr()">Suivant →</button>`}
+vs();
+// calculs
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),fx=(x,n=2)=>(+x).toFixed(n).replace('.',',');
+const G=[
+()=>{const r=ri(0,100),v=ri(0,100),b=ri(0,100),y=.299*r+.587*v+.114*b;return[`R = ${r} %, V = ${v} %, B = ${b} %. Calcule Y (en %).`,y,`Y = 0,299×${r} + 0,587×${v} + 0,114×${b} = ${fx(y)} %`]},
+()=>{const p=[[1920,1080],[1280,720],[1440,1080],[720,576],[1080,1920],[3840,2160],[1080,1350]][ri(0,6)],r=p[0]/p[1];return[`Image ${p[0]} × ${p[1]}. Ratio R ?`,r,`R = ${p[0]} ÷ ${p[1]} = ${fx(r)}`]},
+()=>{const w=[1280,1920,3840][ri(0,2)],r=[[16/9,'16/9'],[4/3,'4/3'],[21/9,'21/9']][ri(0,2)],h=w/r[0];return[`Largeur ${w} px, ratio ${r[1]}. Hauteur en px ?`,h,`H = L ÷ R = ${w} ÷ ${fx(r[0])} = ${fx(h,0)} px`]},
+()=>{const D=ri(80,180),a=D*24/25;return[`Film de ${D} min à 24 ips diffusé à 25 ips. Durée (min) ?`,a,`${D} × 24 ÷ 25 = ${fx(a)} min`]},
+()=>{const t=[50,100,120,200,250][ri(0,4)],a=2500/t;return[`Tourné à ${t} ips, diffusé à 25 ips. Vitesse à l'écran (%) ?`,a,`25 ÷ ${t} × 100 = ${fx(a)} %`]},
+()=>{const t=[50,100,200][ri(0,2)],s=ri(2,10),a=s*t/25;return[`Une action de ${s} s filmée à ${t} ips, diffusée à 25 ips. Durée à l'écran (s) ?`,a,`${s} × ${t} ÷ 25 = ${fx(a)} s`]},
+()=>{const c=[24,25,30,50,60][ri(0,4)],a=1000/c;return[`Durée d'une image à ${c} ips (en ms) ?`,a,`1 ÷ ${c} = ${fx(a)} ms`]},
+()=>{const r=ri(0,100)/100,v=ri(0,100)/100,b=ri(0,100)/100,y=.299*r+.587*v+.114*b,a=.5643*(b-y);return[`R = ${fx(r)}, V = ${fx(v)}, B = ${fx(b)}. Calcule E'CB = 0,5643 (B − Y).`,a,`Y = ${fx(y,3)} → Cb = 0,5643 × (${fx(b)} − ${fx(y,3)}) = ${fx(a,3)}`]},
+()=>{const r=ri(0,100)/100,v=ri(0,100)/100,b=ri(0,100)/100,y=.299*r+.587*v+.114*b,a=.7133*(r-y);return[`R = ${fx(r)}, V = ${fx(v)}, B = ${fx(b)}. Calcule E'CR = 0,7133 (R − Y).`,a,`Y = ${fx(y,3)} → Cr = 0,7133 × (${fx(r)} − ${fx(y,3)}) = ${fx(a,3)}`]},
+()=>{const y=ri(10,90)/100,cr=ri(-40,40)/100,r=y+cr/.7133;return[`Y = ${fx(y)}, E'CR = ${fx(cr)}. Dématriçage : R = Y + Cr ÷ 0,7133 ?`,r,`R = ${fx(y)} + ${fx(cr)} ÷ 0,7133 = ${fx(r,3)}`]},
+()=>{const p=[['16/9','4/3',16/9,4/3],['2,39','16/9',2.39,16/9],['21/9','16/9',21/9,16/9]][ri(0,2)],H=[1080,576,720][ri(0,2)],W=H*p[3],a=(H-W/p[2])/2;return[`Image ${p[0]} sur écran ${p[1]} de ${fx(W,0)} × ${H}. Hauteur d'UNE bande letterbox (px) ?`,a,`Image : ${fx(W,0)} ÷ ${fx(p[2])} = ${fx(W/p[2],0)} px · bande = (${H} − ${fx(W/p[2],0)}) ÷ 2 = ${fx(a,0)} px`]},
+()=>{const H=[1080,768,576][ri(0,2)],W=H*16/9,a=(W-H*4/3)/2;return[`Image 4/3 sur écran 16/9 de ${fx(W,0)} × ${H}. Largeur d'UNE bande pillarbox (px) ?`,a,`Image : ${H} × 1,333 = ${fx(H*4/3,0)} px · bande = (${fx(W,0)} − ${fx(H*4/3,0)}) ÷ 2 = ${fx(a,0)} px`]},
+()=>{const p=[[1920,1080],[3840,2160],[1280,720]][ri(0,2)],a=p[0]*p[1]/1e6;return[`Nombre de pixels d'une image ${p[0]} × ${p[1]} (en millions) ?`,a,`${p[0]} × ${p[1]} = ${(p[0]*p[1]).toLocaleString('fr')} ≈ ${fx(a)} Mpx`]},
+()=>{const px=[1920,3000,3600][ri(0,2)],d=[150,300][ri(0,1)],a=px/d*2.54;return[`Image de ${px} px de large imprimée à ${d} DPI. Largeur en cm ?`,a,`${px} ÷ ${d} = ${fx(px/d)} pouces × 2,54 = ${fx(a)} cm`]},
+()=>{const w=[1280,1920,3840][ri(0,2)],h=w*9/16,fps=[24,25,50][ri(0,2)],m=[['4:4:4',3],['4:2:2',2],['4:2:0',1.5]][ri(0,2)],b=[8,10][ri(0,1)],r=w*h*m[1]*b*fps/1e6;return[`Débit brut : ${w} × ${h}, ${fps} ips, ${m[0]} (${m[1]} éch./pixel), ${b} bits. En Mb/s ?`,r,`${w} × ${h} × ${m[1]} × ${b} × ${fps} ÷ 10⁶ = ${fx(r,0)} Mb/s`]},
+()=>{const N=[12,24,50][ri(0,2)];return[`Capteur Bayer de ${N} millions de photosites. Combien de photosites verts (millions) ?`,N/2,`50 % de ${N} = ${N/2} M`]}];
+let cur,cok=0,cnb=0;
+function cn(){cur=G[ri(0,G.length-1)]();$('#cq').textContent=cur[0];$('#ci').value='';$('#cx').innerHTML=''}
+function cv(){const u=parseFloat($('#ci').value.replace(',','.'));if(isNaN(u)||$('#cx').innerHTML)return;const a=cur[1],ok=Math.abs(u-a)<=Math.max(Math.abs(a)*.02,.006);cnb++;if(ok)cok++;
+$('#cs').textContent=cok+' / '+cnb;$('#cx').innerHTML=`<p>${ok?'✅ Correct !':'❌ Réponse : <b>'+fx(a,3)+'</b>'}</p><p class="mono" style="color:var(--m)">${cur[2]}</p>`}
+$('#ci').onkeydown=e=>{if(e.key=='Enter')cv()};cn();
 qs(0);
 </script></body></html>
